@@ -1,0 +1,292 @@
+{
+  "info": {
+    "name": "Property Management API",
+    "description": "Property management API with ownership credit ledger",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "orgId",
+      "value": "org123",
+      "type": "string"
+    },
+    {
+      "key": "landlordUserId",
+      "value": "landlord1",
+      "type": "string"
+    },
+    {
+      "key": "tenantUserId",
+      "value": "tenant1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "Create Property",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": {\n    \"street\": \"123 Main St\",\n    \"city\": \"Boston\",\n    \"state\": \"MA\",\n    \"zipCode\": \"02101\",\n    \"country\": \"USA\"\n  },\n  \"nickname\": \"Downtown Building\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/properties",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "Get Properties",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/properties?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "10"},
+                {"key": "city", "value": "Boston", "disabled": true},
+                {"key": "state", "value": "MA", "disabled": true}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Property By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/properties/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties", ":id"],
+              "variable": [{"key": "id", "value": "PROPERTY_ID_HERE"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Units",
+      "item": [
+        {
+          "name": "Create Unit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitNumber\": \"101\",\n  \"rent\": 2000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/properties/:id/units",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties", ":id", "units"],
+              "variable": [{"key": "id", "value": "PROPERTY_ID_HERE"}]
+            }
+          }
+        },
+        {
+          "name": "Get Units",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/properties/:id/units",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties", ":id", "units"],
+              "variable": [{"key": "id", "value": "PROPERTY_ID_HERE"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tenants",
+      "item": [
+        {
+          "name": "Create Tenant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{tenantUserId}}\",\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/units/:id/tenants",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "units", ":id", "tenants"],
+              "variable": [{"key": "id", "value": "UNIT_ID_HERE"}]
+            }
+          }
+        },
+        {
+          "name": "Get Tenant Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "x-user-id", "value": "{{tenantUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "tenant"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tenants/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tenants", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Credits",
+      "item": [
+        {
+          "name": "Earn Credits",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100,\n  \"memo\": \"Monthly ownership credit\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tenants/:id/credits/earn",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tenants", ":id", "credits", "earn"],
+              "variable": [{"key": "id", "value": "TENANT_ID_HERE"}]
+            }
+          }
+        },
+        {
+          "name": "Redeem Credits",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "x-user-id", "value": "{{tenantUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "tenant"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 30,\n  \"memo\": \"Credit redemption\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tenants/:id/credits/redeem",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tenants", ":id", "credits", "redeem"],
+              "variable": [{"key": "id", "value": "TENANT_ID_HERE"}]
+            }
+          }
+        },
+        {
+          "name": "Get Ledger",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "x-user-id", "value": "{{tenantUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "tenant"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tenants/:id/credits/ledger?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tenants", ":id", "credits", "ledger"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "10"}
+              ],
+              "variable": [{"key": "id", "value": "TENANT_ID_HERE"}]
+            }
+          }
+        },
+        {
+          "name": "Get Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "x-user-id", "value": "{{tenantUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "tenant"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tenants/:id/credits/balance",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tenants", ":id", "credits", "balance"],
+              "variable": [{"key": "id", "value": "TENANT_ID_HERE"}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Valuation (Bonus)",
+      "item": [
+        {
+          "name": "Create Valuation Snapshot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "x-user-id", "value": "{{landlordUserId}}"},
+              {"key": "x-org-id", "value": "{{orgId}}"},
+              {"key": "x-role", "value": "landlord"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/properties/:id/valuation/snapshot",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "properties", ":id", "valuation", "snapshot"],
+              "variable": [{"key": "id", "value": "PROPERTY_ID_HERE"}]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
